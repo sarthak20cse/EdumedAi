@@ -8,9 +8,11 @@ groq==0.4.2
 sqlalchemy
 psycopg2-binary
 passlib[bcrypt]
+bcrypt
 python-jose[cryptography]
 pydantic[email]
 python-multipart
 google-auth
+requests
 
 
