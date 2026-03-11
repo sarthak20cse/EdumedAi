@@ -1,0 +1,16 @@
+fastapi==0.110.2
+uvicorn[standard]==0.29.0
+python-dotenv==1.0.1
+httpx==0.27.0
+duckduckgo-search==6.1.0
+beautifulsoup4==4.12.3
+groq==0.4.2
+sqlalchemy
+psycopg2-binary
+passlib[bcrypt]
+python-jose[cryptography]
+pydantic[email]
+python-multipart
+google-auth
+
+
