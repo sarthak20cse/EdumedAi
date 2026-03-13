@@ -9,6 +9,7 @@ class User(Base):
     id = Column(Integer, primary_key=True, index=True)
     username = Column(String(50), unique=True, index=True, nullable=False)
     email = Column(String(100), unique=True, index=True, nullable=False)
+    mobile_number = Column(String(15), nullable=True)
     hashed_password = Column(String(255), nullable=False)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     
@@ -19,6 +20,18 @@ class User(Base):
 
     sessions = relationship("ChatSession", back_populates="user")
     profile = relationship("UserProfile", back_populates="user", uselist=False)
+    feedbacks = relationship("Feedback", back_populates="user")
+
+class Feedback(Base):
+    __tablename__ = "feedbacks"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"))
+    rating = Column(Integer)
+    comment = Column(Text)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+    user = relationship("User", back_populates="feedbacks")
 
 class ChatSession(Base):
     __tablename__ = "chat_sessions"

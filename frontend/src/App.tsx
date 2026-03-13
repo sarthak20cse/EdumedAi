@@ -18,6 +18,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Profile from "./pages/Profile";
 import History from "./pages/History";
+import Feedback from "./pages/Feedback";
 import ForgotPassword from "./pages/ForgotPassword";
 
 const queryClient = new QueryClient();
@@ -70,6 +71,11 @@ const App = () => (
                   <Route path="/payment" element={
                     <ProtectedRoute>
                       <Payment />
+                    </ProtectedRoute>
+                  } />
+                  <Route path="/feedback" element={
+                    <ProtectedRoute>
+                      <Feedback />
                     </ProtectedRoute>
                   } />
                   

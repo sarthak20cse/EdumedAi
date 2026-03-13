@@ -5,6 +5,7 @@ from datetime import datetime
 class UserBase(BaseModel):
     username: str
     email: EmailStr
+    mobile_number: Optional[str] = None
 
 class UserCreate(UserBase):
     password: str
@@ -40,6 +41,7 @@ class UserResponse(UserBase):
 class ProfileUpdate(BaseModel):
     username: Optional[str] = None
     email: Optional[EmailStr] = None
+    mobile_number: Optional[str] = None
     full_name: Optional[str] = None
     preferences: Optional[dict] = None
 
@@ -53,6 +55,22 @@ class Token(BaseModel):
 
 class TokenData(BaseModel):
     username: Optional[str] = None
+
+# Feedback related schemas
+class FeedbackBase(BaseModel):
+    rating: int
+    comment: str
+
+class FeedbackCreate(FeedbackBase):
+    pass
+
+class FeedbackResponse(FeedbackBase):
+    id: int
+    user_id: int
+    created_at: datetime
+
+    class Config:
+        from_attributes = True
 
 # Chat related schemas
 class ChatMessageBase(BaseModel):

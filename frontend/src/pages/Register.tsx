@@ -1,12 +1,17 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Mail, Lock, User, UserPlus, Chrome } from "lucide-react";
+import { Mail, Lock, User, UserPlus, Chrome, Phone } from "lucide-react";
 import { toast } from "sonner";
 
 const Register = () => {
   const navigate = useNavigate();
-  const [formData, setFormData] = useState({ username: "", email: "", password: "" });
+  const [formData, setFormData] = useState({ 
+    username: "", 
+    email: "", 
+    password: "",
+    mobile_number: "" 
+  });
   const [loading, setLoading] = useState(false);
 
   const apiBase = ""; // Use relative path with Vite proxy
@@ -125,6 +130,19 @@ const Register = () => {
                 placeholder="Password"
                 value={formData.password}
                 onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+              />
+            </div>
+            <div className="relative">
+              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <Phone className="h-5 w-5 text-muted-foreground" />
+              </div>
+              <input
+                type="tel"
+                required
+                className="block w-full pl-10 pr-3 py-2.5 border border-border rounded-xl bg-secondary/50 text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all sm:text-sm font-body"
+                placeholder="Mobile Number"
+                value={formData.mobile_number}
+                onChange={(e) => setFormData({ ...formData, mobile_number: e.target.value })}
               />
             </div>
           </div>

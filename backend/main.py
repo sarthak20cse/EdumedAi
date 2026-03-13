@@ -448,7 +448,12 @@ def register_user(user: schemas.UserCreate, db: Session = Depends(database.get_d
         raise HTTPException(status_code=400, detail="Email already registered")
     
     hashed_password = auth.get_password_hash(user.password)
-    db_user = models.User(username=user.username, email=user.email, hashed_password=hashed_password)
+    db_user = models.User(
+        username=user.username, 
+        email=user.email, 
+        mobile_number=user.mobile_number,
+        hashed_password=hashed_password
+    )
     db.add(db_user)
     db.commit()
     db.refresh(db_user)
@@ -459,6 +464,22 @@ def register_user(user: schemas.UserCreate, db: Session = Depends(database.get_d
     db.commit()
     
     return db_user
+
+@app.post("/api/feedback", response_model=schemas.FeedbackResponse)
+def create_feedback(
+    feedback: schemas.FeedbackCreate, 
+    current_user: models.User = Depends(auth.get_current_user), 
+    db: Session = Depends(database.get_db)
+):
+    db_feedback = models.Feedback(
+        user_id=current_user.id,
+        rating=feedback.rating,
+        comment=feedback.comment
+    )
+    db.add(db_feedback)
+    db.commit()
+    db.refresh(db_feedback)
+    return db_feedback
 
 @app.post("/api/auth/login", response_model=schemas.Token)
 def login_for_access_token(form_data: schemas.UserLogin, db: Session = Depends(database.get_db)):
@@ -496,6 +517,9 @@ def update_profile(payload: schemas.ProfileUpdate, current_user: models.User = D
         if existing_user:
             raise HTTPException(status_code=400, detail="Email already taken")
         current_user.email = payload.email
+
+    if payload.mobile_number is not None:
+        current_user.mobile_number = payload.mobile_number
         
     if not current_user.profile:
         current_user.profile = models.UserProfile(user_id=current_user.id)

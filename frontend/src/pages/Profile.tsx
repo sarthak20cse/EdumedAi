@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { 
   User, Mail, Lock, Camera, Save, Loader2, 
-  ShieldCheck, Settings, BarChart3, Clock, CheckCircle2, AlertCircle, PlusCircle, CreditCard
+  ShieldCheck, Settings, BarChart3, Clock, CheckCircle2, AlertCircle, PlusCircle, CreditCard, Phone
 } from "lucide-react";
 import { toast } from "sonner";
 import { useLanguage } from "@/hooks/useLanguage";
@@ -12,6 +12,7 @@ interface UserProfile {
   id: number;
   username: string;
   email: string;
+  mobile_number: string | null;
   created_at: string;
   search_count: number;
   max_searches: number;
@@ -34,6 +35,7 @@ const Profile = () => {
   const [fullName, setFullName] = useState("");
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
+  const [mobileNumber, setMobileNumber] = useState("");
   
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
@@ -58,6 +60,7 @@ const Profile = () => {
       setFullName(data.profile?.full_name || "");
       setUsername(data.username);
       setEmail(data.email);
+      setMobileNumber(data.mobile_number || "");
     } catch (error) {
       console.error(error);
       toast.error(t('errorFetchProfile') || "Could not load profile");
@@ -80,7 +83,8 @@ const Profile = () => {
         body: JSON.stringify({
           full_name: fullName,
           username: username,
-          email: email
+          email: email,
+          mobile_number: mobileNumber
         })
       });
 
@@ -355,6 +359,20 @@ const Profile = () => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="w-full pl-11 pr-4 py-3 rounded-xl bg-secondary/50 border border-transparent focus:border-primary focus:bg-background transition-all outline-none"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-sm font-bold text-foreground">Mobile Number</label>
+                <div className="relative">
+                  <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                  <input
+                    type="tel"
+                    value={mobileNumber}
+                    onChange={(e) => setMobileNumber(e.target.value)}
+                    className="w-full pl-11 pr-4 py-3 rounded-xl bg-secondary/50 border border-transparent focus:border-primary focus:bg-background transition-all outline-none"
+                    placeholder="Enter your mobile number"
                   />
                 </div>
               </div>
